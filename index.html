@@ -188,7 +188,7 @@ body.entered .ld{animation:fi 1.6s 2.7s cubic-bezier(.2,.7,.2,1) both}
 </section>
 
 <style>
-#about{padding:6vh 0 26vh;margin-top:-39vh;position:relative;z-index:2}
+#about{padding:6vh 0 6vh;margin-top:-39vh;position:relative;z-index:2}
 .words{font-size:clamp(26px,3.8vw,46px);line-height:1.28;font-weight:300;letter-spacing:-.015em;max-width:24em;margin:0 auto;text-align:center}
 .words span{opacity:.16;filter:blur(6px);transition:opacity .7s,filter .7s;display:inline-block;margin-right:.26em}
 .words span.on{opacity:1;filter:none}
@@ -215,7 +215,7 @@ body.entered .ld{animation:fi 1.6s 2.7s cubic-bezier(.2,.7,.2,1) both}
 </div></section>
 
 <style>
-#tools{height:560vh;position:relative}
+#tools{height:470vh;position:relative}
 .sv{position:sticky;top:0;height:100vh;overflow:hidden;color:var(--slate)}
 .silver{position:absolute;inset:0;opacity:0;background:radial-gradient(70% 60% at 50% 45%,#f4f6fa,var(--silver) 45%,#9aa5b6)}
 .beam{position:absolute;left:50%;top:0;width:1px;height:0;background:linear-gradient(transparent,#fff);transform:translateX(-50%)}
@@ -244,7 +244,7 @@ body.entered .ld{animation:fi 1.6s 2.7s cubic-bezier(.2,.7,.2,1) both}
 </section>
 
 <style>
-#paths{padding:16vh 0 8vh}
+#paths{padding:4vh 0 6vh}
 .pan{display:flex;gap:10px;height:min(76vh,640px)}
 .pan a{position:relative;flex:1;border-radius:4px;overflow:hidden;text-decoration:none;color:#fff;transition:flex 1s cubic-bezier(.2,.7,.2,1);clip-path:inset(100% 0 0 0);display:flex}
 .pan.in a{clip-path:inset(0);transition:flex 1s cubic-bezier(.2,.7,.2,1),clip-path 1.4s cubic-bezier(.7,0,.2,1)}
@@ -267,7 +267,7 @@ body.entered .ld{animation:fi 1.6s 2.7s cubic-bezier(.2,.7,.2,1) both}
 </div></section>
 
 <style>
-#work{padding:16vh 0 10vh}
+#work{padding:10vh 0 6vh}
 .proj{display:grid;gap:22px}
 .card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,60px);padding:clamp(24px,4vw,48px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,0));overflow:hidden;transition:border-color .5s,opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s}
 .card::before{content:"";position:absolute;width:440px;height:440px;border-radius:50%;left:var(--mx,-999px);top:var(--my,-999px);transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(159,192,255,.17),transparent 65%);pointer-events:none;transition:opacity .4s;opacity:0}
@@ -295,7 +295,7 @@ body.entered .ld{animation:fi 1.6s 2.7s cubic-bezier(.2,.7,.2,1) both}
 </div></section>
 
 <style>
-#experience{padding:14vh 0}
+#experience{padding:8vh 0 4vh}
 .tl{border-left:1px solid var(--line);margin-left:6px}
 .job{position:relative;padding:0 0 64px 36px}
 .job::before{content:"";position:absolute;left:-6px;top:10px;width:11px;height:11px;border-radius:50%;background:#dfe8ff;box-shadow:0 0 16px 4px rgba(159,192,255,.6)}
@@ -311,7 +311,7 @@ body.entered .ld{animation:fi 1.6s 2.7s cubic-bezier(.2,.7,.2,1) both}
 </div></section>
 
 <style>
-#skills{padding:10vh 0 18vh}
+#skills{padding:6vh 0 10vh}
 .sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));border-top:1px solid var(--line)}
 .sk div{padding:28px 24px 28px 0;border-bottom:1px solid var(--line)}
 .sk h4{font-weight:500;margin:0 0 8px;font-size:16px}
@@ -324,7 +324,7 @@ body.entered .ld{animation:fi 1.6s 2.7s cubic-bezier(.2,.7,.2,1) both}
 </div></section>
 
 <style>
-#contact{position:relative;padding:18vh 0 0;overflow:hidden;background:linear-gradient(transparent,rgba(12,15,24,.92) 60%)}
+#contact{position:relative;padding:10vh 0 0;overflow:hidden;background:linear-gradient(transparent,rgba(12,15,24,.92) 60%)}
 .ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:30px;align-items:start}
 .ct h2{font-size:clamp(26px,3vw,38px);margin:0 0 26px}
 .ct .col{font-size:14px;color:var(--dim);display:grid;gap:8px}
@@ -1107,14 +1107,14 @@ const update=()=>{
  const r=$('words').getBoundingClientRect(),q=clamp((vh*1.02-r.top)/(r.height+vh*.42)),n=Math.round(q*wSpans.length);
  wSpans.forEach((s,i)=>s.classList.toggle('on',i<n));if(n>st.n)snd.glint(n);st.n=n;
 
- const tp=prog(tools);
- const out=clamp((tp-.9)/.09);$('silver').style.opacity=clamp((tp-.02)/.08)*(1-out);$('items').style.opacity=1-out;
- const bp=clamp((tp-.04)/.08);$('beam').style.height=bp*52+'vh';$('beam').style.opacity=tp>.03&&tp<.16?1-clamp((tp-.12)/.04):0;
- const hn=Math.round(clamp((tp-.08)/.08)*hSpans.length);hSpans.forEach((s,i)=>s.classList.toggle('on',i<hn&&tp<.995));
- const seg=(tp-.18)/(.9-.18),idx=tp>=.18&&tp<.985?Math.min(items.length-1,Math.floor(seg*items.length)):-1;
+ const tp=prog(tools),tr=tools.getBoundingClientRect(),en=clamp((vh-tr.top)/vh);
+ const out=0,rel=clamp((tp-.94)/.06),mg=`linear-gradient(#000 ${100-45*rel}%,transparent 100%)`;$('silver').style.webkitMaskImage=mg;$('silver').style.maskImage=mg;$('silver').style.opacity=clamp(en*1.25);$('items').style.opacity=1-out;
+ const bp=clamp((en-.35)/.55);$('beam').style.height=bp*52+'vh';$('beam').style.opacity=en>.3&&tp<.06?1-clamp((tp-.02)/.04):0;
+ const hn=Math.round(clamp((en-.55)/.45)*hSpans.length);hSpans.forEach((s,i)=>s.classList.toggle('on',i<hn));
+ const seg=(tp-.03)/(.97-.03),idx=tp>=.03&&tp<=1?Math.min(items.length-1,Math.floor(seg*items.length)):-1;
  itEls.forEach((el,i)=>el.classList.toggle('on',i===idx));if(idx!==st.idx&&idx>=0)snd.bell(idx);st.idx=idx;
  const bb=tp>.04&&tp<.5;if(bb&&!st.beam)snd.beam();st.beam=bb;
- $('marq').classList.toggle('on',tp>.15&&tp<.995);
+ $('marq').classList.toggle('on',en>.8&&rel<.35);
 
  const cr=giant.getBoundingClientRect(),g=clamp((vh-cr.top)/(cr.height+vh*.25));
  giant.style.transform=`translateY(${30-30*g}%)`;
