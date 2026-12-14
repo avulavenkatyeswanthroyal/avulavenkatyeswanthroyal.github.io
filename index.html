@@ -306,7 +306,7 @@ body.entered .ld{animation:fi 1.6s 2.7s cubic-bezier(.2,.7,.2,1) both}
 </style>
 <section id="experience"><div class="wrap">
   <span class="lbl rv">Experience</span>
-  <h2 class="rv">Where I've worked</h2>
+  <h2 class="rv">Work &amp; education</h2>
   <div class="tl" id="tl"></div>
 </div></section>
 
@@ -537,7 +537,9 @@ const jobs=[
   d:'Designed and shipped two generative AI applications end to end, owning requirements, design, prompts, testing and releases, with code written by AI coding assistants (Claude, Kiro).'},
  {w:'Dec 2022 – Present',r:'Technical Engineer (SRE, Production Support & AIOps)',o:'Accentiqa Systems, Hyderabad · Client: Data Axle (formerly Infogroup)',
   d:"Member of the AIOps team, turning repetitive operational work into AI-powered automation for L1 tasks, alert triage, testing and alert follow-ups. Maintain SLAs for 9 enterprise clients, including Aetna, Bridgestone, Honeywell and Boscov's, by monitoring batch jobs and Linux/Windows servers across Production, QA and Development. Lead critical incident bridges, run log analysis and RCA on recurring failures, support Talend ETL pipelines with SQL and PL/SQL, automate with Python and shell scripts, and keep runbooks current in Confluence."},
- {w:'2022',r:'Bachelor of Computer Applications (BCA)',o:'Graduated with 80%',d:''}
+ {w:'2022',r:'Bachelor of Computer Applications (BCA)',o:'Graduated with 80%',d:''},
+ {w:'Higher secondary',r:'Intermediate (MPC)',o:'Sri Gayathri · 7.8 CGPA',d:''},
+ {w:'Secondary school',r:'Secondary School Certificate (SSC)',o:'Raju High School · 9.0 CGPA',d:''}
 ];
 $('tl').innerHTML=jobs.map(j=>`<div class="job rv"><div class="when">${esc(j.w)}</div><h3>${esc(j.r)}</h3><div class="org">${esc(j.o)}</div>${j.d?`<p>${esc(j.d)}</p>`:''}</div>`).join('');
 
